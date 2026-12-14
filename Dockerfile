@@ -1,12 +1,11 @@
-
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /app
 
-COPY *.csproj ./
-RUN dotnet restore
+COPY HolaMundoDocker.csproj ./
+RUN dotnet restore HolaMundoDocker.csproj
 
 COPY . ./
-RUN dotnet publish -c Release -o out
+RUN dotnet publish HolaMundoDocker.csproj -c Release --no-restore -o out
 
 FROM mcr.microsoft.com/dotnet/aspnet:9.0
 WORKDIR /app
